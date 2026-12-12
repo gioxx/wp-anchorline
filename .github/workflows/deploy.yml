@@ -48,7 +48,7 @@ jobs:
         if: steps.svn.outputs.exists == 'true'
         id: version
         run: |
-          VERSION=$(grep -m1 '^Version:' anchorline.php | sed -E 's/.*Version:\s*//')
+          VERSION=$(grep -m1 -E '^[[:space:]*]*Version:' anchorline.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Build clean plugin directory

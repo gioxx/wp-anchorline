@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - anchorline.php
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -21,7 +22,7 @@ jobs:
       - name: Read plugin version
         id: version
         run: |
-          VERSION=$(grep -m1 '^Version:' anchorline.php | sed -E 's/.*Version:\s*//')
+          VERSION=$(grep -m1 -E '^[[:space:]*]*Version:' anchorline.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
 
