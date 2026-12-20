@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Anchorline - Menu Anchor Links
  * Description: Menu items that link to an in-page anchor (like /#contact) are no longer highlighted as the current page. Optionally, highlight them while their section is on screen.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Gioxx
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ANCHORLINE_VERSION', '1.0.0' );
+define( 'ANCHORLINE_VERSION', '1.0.1' );
 define( 'ANCHORLINE_OPTION', 'anchorline_options' );
 
 /*
@@ -176,7 +176,7 @@ function anchorline_render_current_class_field() {
 		checked( $options['current_class'], true, false ),
 		esc_html__( 'Also add current-menu-item, so the theme styles the item like the current page', 'anchorline' )
 	);
-	echo '<p class="description">' . esc_html__( 'While a section is highlighted, the menu item of the page itself loses current-menu-item, so only one item looks current.', 'anchorline' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'While a section is highlighted, the menu item of the page itself loses current-menu-item and current_page_item, so only one item looks current.', 'anchorline' ) . '</p>';
 }
 
 /*

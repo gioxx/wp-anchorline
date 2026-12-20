@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.1] - 2026-12-20
+
+### Fixed
+- Scroll highlight with "Theme highlight" on: while a section is highlighted, the page's own menu item now also loses `current_page_item` (not only `current-menu-item`), and gets back exactly the classes it had. Themes that style `current_page_item`, like Twenty Twenty-One, no longer show two current items.
+
+### Changed
+- WordPress.org screenshots, taken on WordPress Playground with Twenty Twenty-One.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

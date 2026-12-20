@@ -4,7 +4,7 @@ Tags: menu, anchor, navigation, one page, scrollspy
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,15 +59,23 @@ It stores its three settings in one option, removed when you delete the plugin. 
 
 == Screenshots ==
 
-1. Settings > Reading: the Anchorline section.
-2. Before and after: an anchor item is no longer highlighted as the current page.
+1. Without Anchorline: on the home page every anchor item (Services, About us, Contact) is underlined as the current page, together with Home.
+2. With Anchorline, no settings needed: only Home is marked as the current page.
+3. Optional scroll highlight with a sticky header: the item of the section on screen is highlighted, and Home steps aside.
+4. Settings > Reading: scroll highlight, top offset and theme highlight.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix: with the scroll highlight and "Theme highlight" on, the page's own menu item now also loses `current_page_item` while a section is highlighted, so themes that style that class (like Twenty Twenty-One) no longer show two current items.
 
 = 1.0.0 =
 * First release: anchor menu items are never marked as current, parents included; optional scroll highlight with top offset and theme highlight.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes two items looking current with the scroll highlight on themes that style current_page_item.
 
 = 1.0.0 =
 First release.

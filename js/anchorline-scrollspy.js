@@ -15,6 +15,9 @@
 	var ACTIVE = 'anchorline-active';
 	var CURRENT = 'current-menu-item';
 	var SUSPENDED = 'anchorline-suspended';
+	// Classes themes use to style the current page's menu item: both are set
+	// by WordPress, and themes such as Twenty Twenty-One style either one.
+	var PAGE_CLASSES = [ CURRENT, 'current_page_item' ];
 
 	function samePage( url ) {
 		return url.origin === window.location.origin &&
@@ -57,7 +60,7 @@
 		// Items WordPress marked as the current page (not anchors): they step
 		// aside while a section is highlighted, so only one item looks current.
 		var pageItems = Array.prototype.filter.call(
-			document.querySelectorAll( '.' + CURRENT + ', .current_page_item' ),
+			document.querySelectorAll( '.' + PAGE_CLASSES.join( ', .' ) ),
 			function ( el ) {
 				return ! entries.some( function ( entry ) {
 					return entry.item === el;
@@ -111,13 +114,22 @@
 			if ( useCurrentClass ) {
 				pageItems.forEach( function ( el ) {
 					if ( target ) {
-						if ( el.classList.contains( CURRENT ) ) {
-							el.classList.remove( CURRENT );
+						if ( ! el.classList.contains( SUSPENDED ) ) {
+							// Remember which current classes the item had, so
+							// they can be put back exactly as they were.
+							el.anchorlineSuspended = PAGE_CLASSES.filter( function ( cls ) {
+								return el.classList.contains( cls );
+							} );
+							el.anchorlineSuspended.forEach( function ( cls ) {
+								el.classList.remove( cls );
+							} );
 							el.classList.add( SUSPENDED );
 						}
 					} else if ( el.classList.contains( SUSPENDED ) ) {
 						el.classList.remove( SUSPENDED );
-						el.classList.add( CURRENT );
+						( el.anchorlineSuspended || [] ).forEach( function ( cls ) {
+							el.classList.add( cls );
+						} );
 					}
 				} );
 			}
