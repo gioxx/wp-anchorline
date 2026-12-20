@@ -4,6 +4,8 @@
 
 A WordPress plugin for menus that link to sections of a page.
 
+Available on the WordPress.org Plugin Directory: [Anchorline - Menu Anchor Links](https://wordpress.org/plugins/anchorline/).
+
 Add a menu item that points to `https://example.com/#services` and WordPress marks it as the current page as soon as you are on the home page: it ignores the part after `#`, so every anchor item on that page looks "current" at the same time. Anchorline fixes that.
 
 ## What it does
@@ -36,9 +38,9 @@ add_filter( 'anchorline_is_anchor_item', function ( $is_anchor, $item ) {
 
 ## Installation
 
-From the [releases](https://github.com/gioxx/wp-anchorline/releases) page download `anchorline-<version>.zip` and upload it from Plugins > Add New > Upload Plugin. The fix works as soon as the plugin is active; the scroll highlight is in Settings > Reading.
+From the WordPress dashboard: **Plugins > Add New**, search for "Anchorline", then install and activate it. Updates arrive through the usual WordPress update screen. The fix works as soon as the plugin is active; the scroll highlight is in Settings > Reading.
 
-Updates from GitHub work with [Git Updater](https://git-updater.com/).
+Without WordPress.org: from the [releases](https://github.com/gioxx/wp-anchorline/releases) page download `anchorline-<version>.zip` and upload it from **Plugins > Add New > Upload Plugin**. Updates from GitHub work with [Git Updater](https://git-updater.com/).
 
 ## License
 

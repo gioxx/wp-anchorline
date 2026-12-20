@@ -4,6 +4,8 @@
 
 Un plugin WordPress per i menu che puntano a sezioni di una pagina.
 
+Disponibile nella directory ufficiale dei plugin di WordPress.org: [Anchorline - Menu Anchor Links](https://wordpress.org/plugins/anchorline/).
+
 Aggiungi al menu una voce che punta a `https://example.com/#servizi` e WordPress la segna come pagina corrente appena sei in home: ignora quello che viene dopo il `#`, quindi tutte le voci-ancora di quella pagina risultano "correnti" insieme. Anchorline risolve il problema.
 
 ## Cosa fa
@@ -36,9 +38,9 @@ add_filter( 'anchorline_is_anchor_item', function ( $is_anchor, $item ) {
 
 ## Installazione
 
-Dalla pagina [releases](https://github.com/gioxx/wp-anchorline/releases) scarica `anchorline-<versione>.zip` e caricalo da Plugin > Aggiungi nuovo > Carica plugin. La correzione funziona appena il plugin è attivo; l'evidenziazione durante lo scroll è in Impostazioni > Lettura.
+Dalla bacheca di WordPress: **Plugin > Aggiungi nuovo**, cerca "Anchorline", installalo e attivalo. Gli aggiornamenti arrivano dalla normale schermata degli aggiornamenti di WordPress. La correzione funziona appena il plugin è attivo; l'evidenziazione durante lo scroll è in Impostazioni > Lettura.
 
-Gli aggiornamenti da GitHub funzionano con [Git Updater](https://git-updater.com/).
+Senza WordPress.org: dalla pagina [releases](https://github.com/gioxx/wp-anchorline/releases) scarica `anchorline-<versione>.zip` e caricalo da **Plugin > Aggiungi nuovo > Carica plugin**. Gli aggiornamenti da GitHub funzionano con [Git Updater](https://git-updater.com/).
 
 ## Licenza
 
